@@ -48,3 +48,19 @@ The online server is a separate download: Actions > **Build server package** (ar
 ## 7. Where to look
 
 `docs/development/WORK_IN_PROGRESS.md` (active branches), `docs/battle-chess/FAIRNESS_PASS.md` (combat rules, tuning, harness), `docs/deployment/VPS.md` and `ACCOUNTS.md` (server and accounts), `docs/network/` (protocol), `godot/combat/BALANCE.md`, `docs/architecture/`.
+
+## 8. Run in the background: never disturb the owner's PC
+
+The owner is using the computer while you work.
+
+- Run installs, builds, tests, exports, servers, downloads and clones as background tasks, not in a terminal the owner has to watch.
+- Never open a window or take focus: Godot with `--headless`, Blender with `--background`, browsers headless. No mouse, keyboard or screen control.
+- Start a game, editor or browser window only when the owner asks for that run. If a check needs a real window, say so and skip it until they agree.
+- Stop only the processes you started, and stop them when you are done.
+
+## 9. How to work
+
+- For anything larger than a small fix, plan first and break it into steps that can each be checked.
+- Give yourself a way to verify: run the check that fails before the fix and passes after it.
+- Keep context small: one task per session, hand broad searches to a subagent where your tool has them.
+- Details and sources: `docs/development/AGENT_PRACTICES.md`.

@@ -29,3 +29,7 @@ godot/android/
 *.pem
 server.env
 assets/audio_incoming/
+
+# Personal agent settings (shared ones are in .claude/)
+CLAUDE.local.md
+.claude/settings.local.json
