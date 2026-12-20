@@ -37,7 +37,7 @@ npm run test:contracts
 npm run test:classic
 godot --headless --path godot --editor --import
 godot --headless --path godot --quit-after 2
-# Interactive native foundation:
+# Opens a window: only when the owner asks (AGENTS.md section 8):
 godot --path godot
 ```
 
