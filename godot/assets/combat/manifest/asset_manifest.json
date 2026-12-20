@@ -148,8 +148,8 @@
       "collision_verts": 77,
       "markers": {
         "heavy": [
-          0.5,
-          0.64,
+          0.6,
+          0.72,
           0.95
         ],
         "light_1": [
@@ -293,7 +293,7 @@
       },
       "bytes_collision": 16312,
       "bytes_lod0": 1048016,
-      "bytes_lod1": 912912,
+      "bytes_lod1": 913120,
       "class": "knight",
       "clips": {
         "ability": 72,
@@ -545,9 +545,9 @@
           2.1938998699188232
         ]
       },
-      "bytes_collision": 15624,
-      "bytes_lod0": 1103312,
-      "bytes_lod1": 947408,
+      "bytes_collision": 15688,
+      "bytes_lod0": 1103308,
+      "bytes_lod1": 947412,
       "class": "rook",
       "clips": {
         "ability": 18,
@@ -576,9 +576,9 @@
       "collision_verts": 84,
       "markers": {
         "heavy": [
-          0.55,
-          0.67,
-          0.95
+          0.64,
+          0.76,
+          0.96
         ],
         "light_1": [
           0.38,
@@ -613,11 +613,11 @@
       },
       "role": "r",
       "tris_lod0": 3880,
-      "tris_lod1": 1534
+      "tris_lod1": 1535
     }
   },
   "generator": {
-    "blender": "4.3.0",
+    "blender": "4.3.2",
     "script": "tools/blender/build_all.py"
   }
 }

@@ -130,8 +130,10 @@ STAFF = {
         A(hand=(0.05, 0.46, -0.28), wpn=(0, -20), torso=(22, 0, 2), hips=(0, 0.16, -0.05), legs=(-16, 12, 26, 32))),
     "heavy": (
         A(hand=(0.08, 0.02, 0.38), wpn=(0, 118), torso=(-14, 0, -8), hips=(0, -0.08, 0.0), head=(-12, 0, 0)),
-        A(hand=(0.05, 0.52, -0.05), wpn=(0, 25), torso=(24, 0, 4), hips=(0, 0.24, -0.06), legs=(-20, 14, 32, 40)),
-        A(hand=(0.05, 0.48, -0.32), wpn=(0, -40), torso=(28, 0, 4), hips=(0, 0.24, -0.08), legs=(-20, 14, 32, 40))),
+        # The Bishop's heavy is a BEAM (balance_v1.json: reach x2.0 = 3.5 m, 26 degree arc): a full-stride lunge with the staff levelled straight
+        # ahead so the crystal head reaches the sim's hitbox (>= 80% of reach) inside its narrow sector (anim_integrity: tip reach / hit sector).
+        A(hand=(0.0, 0.80, -0.20), wpn=(0, 2), torso=(24, 0, 0), hips=(0, 1.12, -0.16), legs=(-34, 8, 46, 54)),
+        A(hand=(0.0, 0.76, -0.24), wpn=(0, -6), torso=(26, 0, 0), hips=(0, 1.12, -0.16), legs=(-34, 8, 46, 54))),
 }
 SLASH = {   # one-handed sword (sword_shield, sword1); the hammer reuses it with bigger arcs
     "light_1": (
@@ -400,9 +402,9 @@ def ability_keys(style, cls, frames):
         thrust = build_pose(style, base, A(hand=(0.05, 0.54, -0.12), wpn=(0, 2), torso=(24, 0, 12), hips=(0, 0.55, -0.12),
                                            legs=(-30, 8, 40, 52)), power=False)
         end = over(thrust, hips=(0, 0.52, -0.12))
-        se, ae = 0.45, 0.62
-        return [(0.0, base, "lin"), (0.20, poses.blend(base, coil, 0.6), "in_out"), (0.30, coil, "out"),
-                (0.42, thrust, "in"), (ae, end, "lin"), (0.82, poses.blend(end, base, 0.5), "in_out"), (1.0, base, "in_out")]
+        se, ae, _ = spec.ABILITY_MARKERS["knight"]    # telegraphed lunge: the sim's active window is 0.52-0.66 of the 72 ticks
+        return [(0.0, base, "lin"), (0.24, poses.blend(base, coil, 0.6), "in_out"), (0.38, coil, "out"),
+                (se, thrust, "in"), (ae, end, "lin"), (0.84, poses.blend(end, base, 0.5), "in_out"), (1.0, base, "in_out")]
     if cls == "bishop":   # Blink: staff raised, arcane gesture, dip
         peak = build_pose(style, base, A(hand=(0.08, 0.14, 0.34), wpn=(0, 100), torso=(-10, 0, -10), head=(-16, 0, 0),
                                          hips=(0, 0, 0.0), legs=(-8, 26, 14, 24), armL={"follow": 0.0, "hand": (0.30, 0.26, 0.05)}), power=False)
