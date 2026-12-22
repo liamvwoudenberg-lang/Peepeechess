@@ -41,8 +41,14 @@ MARKERS = {
     "pawn": {"light_1": (0.30, 0.50, 0.72), "light_2": (0.30, 0.50, 0.72), "light_3": (0.38, 0.58, 0.92), "heavy": (0.50, 0.64, 0.95)},
     "knight": {"light_1": (0.38, 0.58, 0.75), "light_2": (0.38, 0.58, 0.75), "light_3": (0.45, 0.62, 0.92), "heavy": (0.55, 0.67, 0.95)},
 }
-MARKERS["bishop"] = MARKERS["queen"] = MARKERS["pawn"]
-MARKERS["rook"] = MARKERS["king"] = MARKERS["knight"]
+MARKERS["bishop"] = MARKERS["queen"] = dict(MARKERS["pawn"])
+MARKERS["rook"] = MARKERS["king"] = dict(MARKERS["knight"])
+# Piece identity (commit dac9344) retimed these heavy attacks in godot/combat/data/balance_v1.json: Bishop beam 0.60/0.72, Rook guard-break
+# 0.64/0.76. The strike must land in the sim's active window, so the clips follow the data (test_anim_integrity: weapon peak speed / contact).
+MARKERS["bishop"]["heavy"] = (0.60, 0.72, 0.95)
+MARKERS["rook"]["heavy"] = (0.64, 0.76, 0.96)
+# Knight Lunging Strike (ability, 72 ticks, absolute): startup_end / active_end / cancel_from from balance_v1.json (telegraphed lunge).
+ABILITY_MARKERS = {"knight": (0.52, 0.66, 1.0)}
 
 # World clips (pit / ladder sequence; presentation only, no simulation counterpart):
 #   climb        loop, hands/feet alternate on a vertical ladder; body stays in place (root motion stripped), the

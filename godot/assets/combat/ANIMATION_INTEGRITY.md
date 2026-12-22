@@ -83,6 +83,16 @@ stance foot and a lifted swing foot with bent knees; defeat falls to a lying pos
 - Climb frames look like a seated pose without the ladder (expected; the ladder is in the world viewer).
 - NOT reviewed: motion in real time (only stills + numbers), a real GPU, mobile frame budget, shield/sword intersections beyond the coarse ellipse test.
 
+## Retimed attacks (2026-12-20)
+
+Piece identity (commit dac9344) changed the sim's frame data after the clips were authored, which turned `main` red (`anim_integrity`: 6 high, 4 medium). The Blender sources now follow the data
+(`spec.MARKERS`, `spec.ABILITY_MARKERS`, `clips.py`) and the Knight, Bishop and Rook GLBs were regenerated with Blender 4.3.2 (the pinned series):
+
+- Knight `lunging-strike`: active window 0.52-0.66 of 72 ticks (was 0.45-0.62), the thrust key moved to the window start.
+- Rook `heavy` (guard-break): 0.64-0.76 (was 0.55-0.67). Bishop `heavy` (beam): 0.60-0.72 (was 0.50-0.64).
+- Bishop `heavy` also reaches the beam's hitbox now (3.5 m reach, 26 degree arc): a full-stride lunge with the staff levelled ahead, tip 2.8 m from the root.
+No limit and no KNOWN entry was changed.
+
 ## Known issues (medium, in `KNOWN` of the suite)
 
 - **pawn** `light_3`: pawn.light.3 tip reaches the sim hitbox (>= 80% of 1.95 m) (value 1.5578, limit 1.56) 
