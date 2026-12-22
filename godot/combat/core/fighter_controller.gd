@@ -130,8 +130,14 @@ func reach_bonus() -> float:
 
 ## Moves the fighter instantly (spawning, tests). Not used during normal play.
 func teleport(position_xz: Vector3, facing_yaw: float = NAN) -> void:
-	global_position = Vector3(position_xz.x, 0.0, position_xz.z)
-	prev_position = global_position
+	# A bare simulation (tests, headless tools) keeps its fighters outside the scene tree, where global_position logs an engine error;
+	# without a parent the local position IS the global one.
+	var spot := Vector3(position_xz.x, 0.0, position_xz.z)
+	if is_inside_tree():
+		global_position = spot
+	else:
+		position = spot
+	prev_position = spot
 	if not is_nan(facing_yaw):
 		yaw = facing_yaw
 		prev_yaw = yaw
